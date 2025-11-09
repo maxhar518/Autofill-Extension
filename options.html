@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Zapply Design</title>
+  <style>
+    /* Main container styling */
+    body {
+      font-family: Arial, sans-serif;
+      background: #fff;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px;
+      margin: 0;
+    }
+
+    .container {
+      width: 320px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 4px 16px rgba(255, 80, 0, 0.25);
+      padding: 20px;
+      box-sizing: border-box;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 18px;
+      color: #FF4F1E;
+      cursor: pointer;
+    }
+
+    .logo-icon {
+      width: 20px;
+      height: 20px;
+      background: #FF4F1E;
+      clip-path: polygon(25% 0%, 100% 0%, 75% 100%, 0% 100%);
+      display: inline-block;
+    }
+
+    .header-icons {
+      display: flex;
+      gap: 12px;
+      font-size: 18px;
+      color: #FF4F1E;
+      cursor: pointer;
+    }
+
+    .header-icons svg {
+      width: 20px;
+      height: 20px;
+      fill: #FF4F1E;
+    }
+
+    /* Profile card */
+    .profile-card {
+      background: #F5F3F3;
+      border-radius: 12px;
+      padding: 10px 15px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .profile-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .profile-pic {
+      width: 30px;
+      height: 30px;
+      background: #6D65CE;
+      border-radius: 50%;
+      color: white;
+      font-weight: 700;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-size: 16px;
+      user-select: none;
+    }
+
+    .name-role {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .profile-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: #000;
+    }
+
+    .role-badge {
+      font-size: 12px;
+      background: #FF4F1E;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    .switch-btn {
+      background: #1D1D1F;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 15px;
+      font-weight: 400;
+      cursor: pointer;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    /* Workday detected message */
+    .workday-detected {
+      background: #FFE5DE;
+      border-radius: 16px;
+      padding: 8px 12px;
+      width: fit-content;
+      margin: 0 auto 30px auto;
+      font-weight: 700;
+      color: #FF6F52;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .workday-dot {
+      width: 10px;
+      height: 10px;
+      background: #FF6F52;
+      border-radius: 50%;
+    }
+
+    /* Autofill button */
+    .autofill-btn {
+      background: #FF6F52;
+      border: none;
+      border-radius: 16px;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      width: 100%;
+      padding: 15px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 25px;
+      user-select: none;
+    }
+
+    .autofill-btn:hover {
+      background: #e55b3d;
+    }
+
+    .autofill-arrow {
+      border: solid white;
+      border-width: 0 3px 3px 0;
+      display: inline-block;
+      padding: 5px;
+      transform: rotate(-45deg);
+      margin-left: 5px;
+    }
+
+    /* Activity list */
+    .activity-list {
+      max-height: 120px;
+      overflow-y: auto;
+    }
+
+    .activity-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+      font-size: 14px;
+      user-select: none;
+    }
+
+    .activity-icon {
+      width: 28px;
+      height: 28px;
+      background: #FF6F52;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-shrink: 0;
+      color: white;
+      font-weight: 700;
+      font-size: 16px;
+    }
+
+    .activity-text {
+      flex: 1;
+      color: #000;
+      line-height: 1.2;
+    }
+
+    .badge {
+      font-weight: 700;
+      color: #A66306;
+      user-select: none;
+    }
+
+    .badge.time-saver {
+      color: #0D5477;
+    }
+
+    /* Scrollbar styling */
+    .activity-list::-webkit-scrollbar {
+      width: 6px;
+    }
+
+    .activity-list::-webkit-scrollbar-track {
+      background: #f1f1f1;
+      border-radius: 12px;
+    }
+
+    .activity-list::-webkit-scrollbar-thumb {
+      background: #FF6F52;
+      border-radius: 12px;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="container" role="region" aria-label="Zapply widget">
+    <!-- Header -->
+    <header class="header">
+      <div class="logo" tabindex="0" aria-label="Zapply logo">
+        <span class="logo-icon" aria-hidden="true"></span>zapply
+      </div>
+      <div class="header-icons" role="group" aria-label="Settings and actions">
+        <!-- Using simple icons for gear, refresh, share, close -->
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path
+            d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 .5v3a9 9 0 01-18 0v-3a9 9 0 0118 0zM11 3h2v2h-2V3zm7.66 2.34l1.42 1.42-1.42 1.42L17.24 6.2l1.42-1.42zm3.16 7.16v2h-2v-2h2zM16.66 17.66l-1.42 1.42-1.42-1.42 1.42-1.42 1.42 1.42zm-11.32 0l1.42-1.42 1.42 1.42-1.42 1.42-1.42-1.42zm-3.16-7.16v2h-2v-2h2zm3.16-7.16l1.42 1.42-1.42 1.42L6.2 6.24 4.78 4.82z" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M12 4v2a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M18 16l4-4-4-4v3H9v2h9v3zM6 6v12H8V6H6z" />
+        </svg>
+        <svg aria-hidden="true" viewBox="0 0 24 24">
+          <path d="M18 6L6 18M6 6l12 12" />
+        </svg>
+      </div>
+    </header>
+    
+
+    <!-- Profile -->
+    <section class="profile-card" aria-label="User profile">
+      <div class="profile-info">
+        <div class="profile-pic" aria-hidden="true">R</div>
+        <div class="name-role">
+          <span class="profile-name">Rohan</span>
+          <span class="role-badge">Developer</span>
+        </div>
+      </div>
+      <button class="switch-btn" aria-label="Switch Profile">Switch</button>
+    </section>
+
+    <!-- Workday detected -->
+    <div class="workday-detected" aria-live="polite">
+      <span class="workday-dot"></span>
+      <span>Workday DETECTED</span>
+    </div>
+
+    <!-- Autofill button -->
+    <button class="autofill-btn" aria-label="Autofill" id="saveProfile">
+      Autofill <i class="autofill-arrow"></i>
+    </button>
+  </div>
+  <script src="background.js"></script>
+
+</body>
+
+</html>
